@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ma Bibliothèque TP Azure</title>
+	<link rel="stylesheet" th:href="@{/css/book.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>Bibliothèque</h1>
+
+        <h2>Ajouter un livre</h2>
+        <form th:action="@{/add}" th:object="${newBook}" method="post">
+            <input type="text" th:field="*{title}" placeholder="Titre du livre" required />
+            <input type="text" th:field="*{author}" placeholder="Auteur" required />
+            <button type="submit">Ajouter</button>
+        </form>
+
+        <h2>Livres disponibles</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Titre</th>
+                    <th>Auteur</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="book : ${books}">
+                    <td th:text="${book.title}">Titre</td>
+                    <td th:text="${book.author}">Auteur</td>
+                    <td>
+                        <form th:action="@{/delete}" method="post" style="margin:0;">
+                            <input type="hidden" name="title" th:value="${book.title}" />
+                            <button type="submit" class="delete-btn">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
