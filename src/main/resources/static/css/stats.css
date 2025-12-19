@@ -1,0 +1,241 @@
+/* stats.css - Statistiques page specific */
+
+.page-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.page-title {
+  font-size: 2.75rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.page-subtitle {
+  font-size: 1.25rem;
+  color: #64748b;
+  margin-top: 0.5rem;
+}
+
+/* Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.stat-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.stat-card.primary  { border-left: 5px solid #2563eb; }
+.stat-card.success  { border-left: 5px solid #16a34a; }
+.stat-card.warning  { border-left: 5px solid #f59e0b; }
+.stat-card.danger   { border-left: 5px solid #dc2626; }
+
+.stat-icon {
+  width: 60px;
+  height: 60px;
+  color: inherit;
+  flex-shrink: 0;
+}
+
+.stat-label {
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0.5rem 0;
+}
+
+.stat-trend {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.stat-trend.positive { color: #16a34a; }
+.stat-trend.neutral  { color: #64748b; }
+
+/* Card (reuse from about, but override header if needed) */
+.card {
+  background: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  margin-bottom: 3rem;
+}
+
+.card-header {
+  background: #1e293b;
+  color: white;
+  padding: 1.5rem;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.card-body {
+  padding: 2rem;
+}
+
+/* Top Authors */
+.author-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.author-item:last-child {
+  border-bottom: none;
+}
+
+.author-rank {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #64748b;
+  width: 40px;
+}
+
+.author-name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.author-books {
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+.progress-bar {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+  width: 150px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #2563eb;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+/* Timeline */
+.timeline-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.timeline-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #dc2626;
+  flex-shrink: 0;
+  margin-top: 0.5rem;
+}
+
+.timeline-dot.add { background: #16a34a; }
+
+.timeline-title {
+  font-weight: 600;
+}
+
+.timeline-description {
+  color: #64748b;
+}
+
+.timeline-time {
+  font-size: 0.875rem;
+  color: #94a3b8;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+/* Charts */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 2rem;
+}
+
+.chart-placeholder {
+  text-align: center;
+}
+
+.chart-placeholder svg {
+  width: 200px;
+  height: 200px;
+  margin-bottom: 1.5rem;
+}
+
+.chart-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+/* Bar Chart */
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 200px;
+  padding: 1rem 0;
+  background: #f1f5f9;
+  border-radius: 0.5rem;
+}
+
+.bar-item {
+  text-align: center;
+  flex: 1;
+}
+
+.bar-value {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.bar {
+  width: 40px;
+  margin: 0 auto;
+  background: #2563eb;
+  border-radius: 4px 4px 0 0;
+  transition: height 0.4s ease;
+}
+
+.bar-label {
+  margin-top: 0.75rem;
+  color: #64748b;
+}

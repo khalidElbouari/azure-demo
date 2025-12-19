@@ -4,10 +4,11 @@ import org.cloud.spring.model.Book;
 import org.cloud.spring.service.LibraryService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
+/**
+ * Contrôleur pour la gestion de la bibliothèque
+ */
 @Controller
 public class BookController {
 
@@ -25,7 +26,7 @@ public class BookController {
     }
 
     @PostMapping("/add")
-    public String addBook(Book book) {
+    public String addBook(@ModelAttribute("newBook") Book book) {
         libraryService.addBook(book);
         return "redirect:/";
     }

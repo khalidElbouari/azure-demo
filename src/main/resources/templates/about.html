@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À Propos - Bibliothèque Azure Demo</title>
+	<link rel="stylesheet" th:href="@{/css/about.css}">
+	<link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                <span class="logo-text">Bibliothèque</span>
+            </div>
+            <nav class="nav-links">
+                <a th:href="@{/}" class="nav-link">Accueil</a>
+                <a th:href="@{/about}" class="nav-link active">À Propos</a>
+                <a th:href="@{/stats}" class="nav-link">Statistiques</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="hero-content">
+                    <h1 class="hero-title">À Propos de la Bibliothèque</h1>
+                    <p class="hero-subtitle">Application de démonstration développée avec Spring Boot et Thymeleaf</p>
+                </div>
+                <div class="hero-image">
+                    <svg viewBox="0 0 200 200" fill="none">
+                        <circle cx="100" cy="100" r="80" fill="#dbeafe"/>
+                        <rect x="60" y="50" width="80" height="100" rx="5" fill="#2563eb"/>
+                        <rect x="70" y="60" width="60" height="80" fill="#1d4ed8"/>
+                        <line x1="80" y1="75" x2="120" y2="75" stroke="white" stroke-width="2"/>
+                        <line x1="80" y1="85" x2="120" y2="85" stroke="white" stroke-width="2"/>
+                        <line x1="80" y1="95" x2="110" y2="95" stroke="white" stroke-width="2"/>
+                    </svg>
+                </div>
+            </section>
+
+            <!-- Features Grid -->
+            <section class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Rapide & Performant</h3>
+                    <p class="feature-description">Interface réactive construite avec Spring Boot pour des performances optimales.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="2" y="3" width="20" height="14" rx="2"/>
+                            <line x1="8" y1="21" x2="16" y2="21"/>
+                            <line x1="12" y1="17" x2="12" y2="21"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Design Moderne</h3>
+                    <p class="feature-description">Interface utilisateur élégante et responsive adaptée à tous les appareils.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Sécurisé</h3>
+                    <p class="feature-description">Validation des données côté serveur pour garantir l'intégrité de vos informations.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <polyline points="16 18 22 12 16 6"/>
+                            <polyline points="8 6 2 12 8 18"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Open Source</h3>
+                    <p class="feature-description">Code source propre et bien documenté, parfait pour apprendre et personnaliser.</p>
+                </div>
+            </section>
+
+            <!-- Tech Stack -->
+            <section class="card">
+                <div class="card-header">
+                    <h2 class="section-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                            <polyline points="2 17 12 22 22 17"/>
+                            <polyline points="2 12 12 17 22 12"/>
+                        </svg>
+                        Technologies Utilisées
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="tech-stack">
+                        <div class="tech-item">
+                            <div class="tech-badge java">Java</div>
+                            <p>Langage backend robuste et performant</p>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-badge spring">Spring Boot</div>
+                            <p>Framework pour applications Java modernes</p>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-badge thymeleaf">Thymeleaf</div>
+                            <p>Moteur de templates côté serveur</p>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-badge css">HTML/CSS</div>
+                            <p>Interface utilisateur moderne et responsive</p>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-badge maven">Maven</div>
+                            <p>Gestion des dépendances et build</p>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-badge azure">Azure</div>
+                            <p>Déploiement cloud sur Microsoft Azure</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Project Info -->
+            <section class="info-cards">
+                <div class="info-card">
+                    <h3>📚 Projet Académique</h3>
+                    <p>Développé dans le cadre du module <strong>Microservices</strong></p>
+                    <p class="info-meta">MQL M2 - Semestre 3</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>🎯 Objectifs</h3>
+                    <p>Démonstration des bonnes pratiques en développement web avec Spring Boot</p>
+                    <p class="info-meta">Architecture MVC propre</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>🚀 Déploiement</h3>
+                    <p>Application prête pour le cloud avec Docker et Azure</p>
+                    <p class="info-meta">CI/CD compatible</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Projet de démonstration Azure • Spring Boot & Thymeleaf</p>
+    </footer>
+</body>
+</html>

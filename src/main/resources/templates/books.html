@@ -1,43 +1,148 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Ma Bibliothèque TP Azure</title>
-	<link rel="stylesheet" th:href="@{/css/book.css}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bibliothèque Azure Demo</title>
+    <link rel="stylesheet" th:href="@{/css/book.css}">
+	<link rel="stylesheet" th:href="@{/css/common.css}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <h1>Bibliothèque</h1>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                <span class="logo-text">Bibliothèque</span>
+            </div>
+            <nav class="nav-links">
+                <a th:href="@{/}" class="nav-link active">Accueil</a>
+                <a th:href="@{/about}" class="nav-link">À Propos</a>
+                <a th:href="@{/stats}" class="nav-link">Statistiques</a>
+            </nav>
+        </div>
+    </header>
 
-        <h2>Ajouter un livre</h2>
-        <form th:action="@{/add}" th:object="${newBook}" method="post">
-            <input type="text" th:field="*{title}" placeholder="Titre du livre" required />
-            <input type="text" th:field="*{author}" placeholder="Auteur" required />
-            <button type="submit">Ajouter</button>
-        </form>
+    <main class="main-content">
+        <div class="container">
+            <!-- Add Book Section -->
+            <section class="card add-book-section">
+                <div class="card-header">
+                    <h2 class="section-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="16"></line>
+                            <line x1="8" y1="12" x2="16" y2="12"></line>
+                        </svg>
+                        Ajouter un nouveau livre
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/add}" th:object="${newBook}" method="post" class="book-form">
+                        <div class="form-group">
+                            <label for="title" class="form-label">Titre du livre</label>
+                            <input type="text" 
+                                   id="title"
+                                   th:field="*{title}" 
+                                   class="form-input"
+                                   placeholder="Ex: Le Petit Prince" 
+                                   required />
+                        </div>
+                        <div class="form-group">
+                            <label for="author" class="form-label">Auteur</label>
+                            <input type="text" 
+                                   id="author"
+                                   th:field="*{author}" 
+                                   class="form-input"
+                                   placeholder="Ex: Antoine de Saint-Exupéry" 
+                                   required />
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="8" x2="12" y2="16"></line>
+                                <line x1="8" y1="12" x2="16" y2="12"></line>
+                            </svg>
+                            Ajouter à la bibliothèque
+                        </button>
+                    </form>
+                </div>
+            </section>
 
-        <h2>Livres disponibles</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>Titre</th>
-                    <th>Auteur</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr th:each="book : ${books}">
-                    <td th:text="${book.title}">Titre</td>
-                    <td th:text="${book.author}">Auteur</td>
-                    <td>
-                        <form th:action="@{/delete}" method="post" style="margin:0;">
-                            <input type="hidden" name="title" th:value="${book.title}" />
-                            <button type="submit" class="delete-btn">Supprimer</button>
-                        </form>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+            <!-- Books List Section -->
+            <section class="card books-list-section">
+                <div class="card-header">
+                    <h2 class="section-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                        Collection de livres
+                    </h2>
+                    <span class="books-count" th:text="${#lists.size(books)} + ' livre(s)'">0 livre(s)</span>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table class="books-table">
+                            <thead>
+                                <tr>
+                                    <th class="th-title">Titre</th>
+                                    <th class="th-author">Auteur</th>
+                                    <th class="th-actions">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="book, iterStat : ${books}" class="book-row">
+                                    <td class="td-title">
+                                        <div class="book-title-cell">
+                                            <span class="book-number" th:text="${iterStat.index + 1}">1</span>
+                                            <span th:text="${book.title}">Titre</span>
+                                        </div>
+                                    </td>
+                                    <td class="td-author" th:text="${book.author}">Auteur</td>
+                                    <td class="td-actions">
+                                        <form th:action="@{/delete}" method="post" class="delete-form">
+                                            <input type="hidden" name="title" th:value="${book.title}" />
+                                            <button type="submit" class="btn btn-danger" title="Supprimer ce livre">
+                                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                                    <polyline points="3 6 5 6 21 6"></polyline>
+                                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                                </svg>
+                                                Supprimer
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                <tr th:if="${#lists.isEmpty(books)}" class="empty-state">
+                                    <td colspan="3">
+                                        <div class="empty-state-content">
+                                            <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                            </svg>
+                                            <p class="empty-message">Aucun livre dans la bibliothèque</p>
+                                            <p class="empty-submessage">Ajoutez votre premier livre ci-dessus</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Projet de démonstration Azure • Spring Boot & Thymeleaf</p>
+    </footer>
 </body>
 </html>
